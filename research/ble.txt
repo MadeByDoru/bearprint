@@ -1,0 +1,7 @@
+0000ff02 fw       notif=[('0000fec8', 'fe 01 00 1a 27 11 00 01 0a 00 18 84 80 04 20 01 28 02 3a 06 c4 7f 0e b0 1f 28'), ('0000ff03', '01 07'), ('0000ff03', '02 f4 00'), ('0000ff01', 'fd 01')] bt_dropped=True usb=UUUUUU
+0000fff2 fw       notif=[('0000fec8', 'fe 01 00 1a 27 11 00 01 0a 00 18 84 80 04 20 01 28 02 3a 06 c4 7f 0e b0 1f 28'), ('0000ff03', '01 07'), ('0000ff03', '02 f4 00'), ('0000fff1', 'fd 01')] bt_dropped=True usb=UUUUUU
+0000fff2 AT       notif=[('0000fec8', 'fe 01 00 1a 27 11 00 01 0a 00 18 84 80 04 20 01 28 02 3a 06 c4 7f 0e b0 1f 28'), ('0000ff03', '01 07'), ('0000ff03', '02 f4 00')] bt_dropped=True usb=UUUUUU
+0000ff82 1byte00 write-err disconnected
+0000ff82 1byte00  notif=[('0000fec8', 'fe 01 00 1a 27 11 00 01 0a 00 18 84 80 04 20 01 28 02 3a 06 c4 7f 0e b0 1f 28'), ('0000ff03', '01 07'), ('0000ff03', '02 f4 00'), ('0000ff81', '0d 0a 45 52 52 4f 52 0d 0a')] bt_dropped=True usb=UUUUUU
+0000ff82 fw write-err disconnected
+0000ff82 fw       notif=[('0000fec8', 'fe 01 00 1a 27 11 00 01 0a 00 18 84 80 04 20 01 28 02 3a 06 c4 7f 0e b0 1f 28'), ('0000ff03', '01 07'), ('0000ff03', '02 f4 00'), ('0000ff81', '0d 0a 45 52 52 4f 52 0d 0a')] bt_dropped=True usb=UUUUUU

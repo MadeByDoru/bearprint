@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1f6b"/><stop offset="1" stop-color="#02082a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6a8"/><stop offset=".5" stop-color="#ffd21f"/><stop offset="1" stop-color="#e08a00"/>
+    </linearGradient>
+    <filter id="drop"><feDropShadow dx="5" dy="5" stdDeviation="0" flood-color="#000"/></filter>
+    <!-- CRT look: RGB split (chromatic aberration), soft VHS smear, bloom -->
+    <filter id="crt" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.7 0" result="soft"/>
+      <feColorMatrix in="soft" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r0"/>
+      <feOffset in="r0" dx="-4" dy="0" result="r"/>
+      <feColorMatrix in="soft" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+      <feColorMatrix in="soft" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b0"/>
+      <feOffset in="b0" dx="4" dy="1" result="b"/>
+      <feBlend in="r" in2="g" mode="screen" result="rg"/>
+      <feBlend in="rg" in2="b" mode="screen" result="rgb"/>
+      <feGaussianBlur in="rgb" stdDeviation="7" result="glow0"/>
+      <feComponentTransfer in="glow0" result="glow"><feFuncA type="linear" slope=".45"/></feComponentTransfer>
+      <feBlend in="glow" in2="rgb" mode="screen"/>
+    </filter>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000" opacity=".26"/>
+    </pattern>
+    <radialGradient id="vignette" cx=".5" cy=".5" r=".75">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/>
+    </radialGradient>
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#crt)">
+
+  <rect width="1200" height="520" fill="url(#sky)"/>
+  <!-- the diagonal red stripe every late-night ad needs -->
+  <polygon points="0,330 1200,250 1200,345 0,425" fill="#d0141c"/>
+  <polygon points="0,322 1200,242 1200,250 0,330" fill="#fff"/>
+  <polygon points="0,425 1200,345 1200,353 0,433" fill="#fff"/>
+  <!-- stars -->
+  <g fill="#fff" opacity=".85">
+    <circle cx="60" cy="40" r="2"/><circle cx="210" cy="90" r="1.5"/><circle cx="420" cy="30" r="2"/>
+    <circle cx="700" cy="55" r="1.5"/><circle cx="1130" cy="35" r="2"/><circle cx="1000" cy="110" r="1.5"/>
+    <circle cx="560" cy="120" r="1.2"/><circle cx="90" cy="200" r="1.5"/>
+  </g>
+
+  <g font-family="Impact, 'Arial Black', 'Helvetica Neue', sans-serif" font-style="italic" filter="url(#drop)">
+    <text x="50" y="92" font-size="44" fill="#fff" letter-spacing="1">WANT TO SAVE YOUR</text>
+    <text x="50" y="178" font-size="92" fill="url(#gold)" stroke="#7a3d00" stroke-width="2" letter-spacing="1">GARBAGE PRINTER</text>
+    <text x="50" y="252" font-size="62" fill="#fff" letter-spacing="1">FROM LANDFILL??</text>
+    <text x="600" y="352" text-anchor="middle" font-size="42" fill="#fff" transform="rotate(-3.81 600 337)">STOPS HALFWAY? "OUT OF PAPER" WHEN IT ISN'T?!</text>
+  </g>
+
+  <!-- starburst -->
+  <g transform="translate(1035 150) rotate(-12)">
+    <polygon fill="#ffd21f" stroke="#d0141c" stroke-width="5"
+      points="0,-120 24,-72 76,-96 66,-44 120,-34 80,2 116,42 62,52 72,104 24,82 0,128 -24,82 -72,104 -62,52 -116,42 -80,2 -120,-34 -66,-44 -76,-96 -24,-72"/>
+    <text x="0" y="-12" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="58" fill="#d0141c">100%</text>
+    <text x="0" y="44" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="58" fill="#d0141c">FREE!</text>
+  </g>
+
+  <g font-family="Impact, 'Arial Black', sans-serif">
+    <text x="600" y="480" text-anchor="middle" font-size="34" fill="#ffd21f" letter-spacing="2">YOU MAY BE ENTITLED TO A WORKING PRINTER!</text>
+    <text x="600" y="508" text-anchor="middle" font-family="'Courier New', monospace" font-size="18" font-weight="bold" fill="#c8d2ff">*Not legal advice. Not any kind of advice. Open source, work in progress, PeriPage A4 mini tested.</text>
+  </g>
+  </g>
+
+  <!-- screen overlays -->
+  <rect width="1200" height="520" filter="url(#noise)" opacity=".10"/>
+  <rect width="1200" height="520" fill="url(#scan)"/>
+  <rect x="0" y="300" width="1200" height="6" fill="#fff" opacity=".06"/>
+  <rect width="1200" height="520" fill="url(#vignette)"/>
+</svg>

@@ -1,0 +1,42 @@
+# Builds Bearprint for Windows, macOS and Linux. Push a tag like v0.1 to attach the builds to a release;
+# any other run (incl. "Run workflow" on the Actions tab) leaves them as downloadable artifacts.
+name: build
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { os: windows-latest, out: Bearprint-windows.zip }
+          - { os: macos-latest, out: Bearprint-macos.zip }
+          - { os: ubuntu-22.04, out: Bearprint-linux.zip }   # older glibc = runs on more distros
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt pyinstaller
+      - if: runner.os == 'macOS'
+        run: pip install pywebview                           # own window on macOS; others open the browser
+      - run: python test_usbprint_win.py                    # Windows backend logic, with faked Windows calls
+      - if: runner.os == 'Windows'
+        run: python usbprint_win.py                         # real SetupAPI calls (no printer attached: lists none)
+      - run: pyinstaller --noconfirm bearprint.spec
+      - shell: bash
+        run: |
+          cd dist
+          if [ "$RUNNER_OS" = macOS ]; then ditto -c -k --keepParent Bearprint.app ../${{ matrix.out }}
+          elif [ "$RUNNER_OS" = Windows ]; then 7z a ../${{ matrix.out }} Bearprint.exe
+          else zip ../${{ matrix.out }} Bearprint; fi
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.out }}", path: "${{ matrix.out }}" }
+      - if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with: { files: "${{ matrix.out }}" }
+
+permissions:
+  contents: write

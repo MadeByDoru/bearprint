@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- bear silhouette: two ears + round head -->
+    <g id="shape">
+      <circle cx="282" cy="360" r="92"/><circle cx="742" cy="360" r="92"/>
+      <ellipse cx="512" cy="560" rx="262" ry="244"/>
+    </g>
+  </defs>
+
+  <!-- full-bleed square: macOS rounds the corners itself (a transparent margin gets a light plate) -->
+  <rect width="1024" height="1024" fill="#211D4E"/>
+
+  <g transform="translate(512 522) scale(0.9) translate(-512 -540)">
+    <!-- stacked sticker rings: blue outside, orange inside, no black outline -->
+    <use href="#shape" fill="#2E86D6" stroke="#2E86D6" stroke-width="150" stroke-linejoin="round"/>
+    <use href="#shape" fill="#F0662A" stroke="#F0662A" stroke-width="76" stroke-linejoin="round"/>
+    <use href="#shape" fill="#F9C23C"/>
+  </g>
+</svg>

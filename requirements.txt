@@ -1,0 +1,7 @@
+pyusb
+pillow
+libusb-package
+# optional, app window (macOS/Windows/Linux):
+# pywebview
+# optional, macOS .app bundle:
+# py2app
