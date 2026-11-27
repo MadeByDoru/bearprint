@@ -11,4 +11,4 @@ if mac:   # onedir inside a .app bundle, no console
                  bundle_identifier="local.bearprint")
 else:     # single file; console stays open showing the address, close it to quit
     exe = EXE(pyz, a.scripts, a.binaries, a.datas, name="Bearprint", console=True,
-              icon="icon.icns" if sys.platform == "win32" else None)
+              icon="icon.ico" if sys.platform == "win32" else None)   # Linux executables have no embedded icon

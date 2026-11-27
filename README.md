@@ -159,6 +159,7 @@ This is an unofficial, community project. It isn't affiliated with or endorsed b
 | `bearprint.spec`, `.github/workflows/build.yml` | Packaging (PyInstaller) and the CI that builds Windows/macOS/Linux downloads |
 | `setup.py` | Dev-only macOS alias app (py2app `-A`), runs the code in this folder |
 | `edgebar.py` | Test page that measures where your printer stops |
+| `bear.svg`, `make_icons.sh` | The paw icon, and the script that turns it into `icon.icns` (macOS) and `icon.ico` (Windows) |
 | `research/` | Bluetooth probing notes and the raw command scan, for anyone digging further |
 
 ## Credits

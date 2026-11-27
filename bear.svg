@@ -1,19 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <defs>
-    <!-- bear silhouette: two ears + round head -->
-    <g id="shape">
-      <circle cx="282" cy="360" r="92"/><circle cx="742" cy="360" r="92"/>
-      <ellipse cx="512" cy="560" rx="262" ry="244"/>
-    </g>
-  </defs>
-
-  <!-- full-bleed square: macOS rounds the corners itself (a transparent margin gets a light plate) -->
-  <rect width="1024" height="1024" fill="#211D4E"/>
-
-  <g transform="translate(512 522) scale(0.9) translate(-512 -540)">
-    <!-- stacked sticker rings: blue outside, orange inside, no black outline -->
-    <use href="#shape" fill="#2E86D6" stroke="#2E86D6" stroke-width="150" stroke-linejoin="round"/>
-    <use href="#shape" fill="#F0662A" stroke="#F0662A" stroke-width="76" stroke-linejoin="round"/>
-    <use href="#shape" fill="#F9C23C"/>
+  <!-- Bearprint icon: the header paw in the signal orange on ink. Source for icon.icns / icon.ico (see make_icons.sh).
+       Full-bleed square: macOS rounds the corners itself (a transparent margin gets a light plate). -->
+  <rect width="1024" height="1024" fill="#1C1C1A"/>
+  <g fill="#E2591B" transform="translate(512 522) scale(20) translate(-16 -15.7)">
+    <path d="M16 15c5.5 0 10 4.2 10 8.6 0 3.3-2.6 5.4-6 5.4-1.6 0-2.6-.8-4-.8s-2.4.8-4 .8c-3.4 0-6-2.1-6-5.4C6 19.2 10.5 15 16 15z"/>
+    <ellipse cx="4.5" cy="13.5" rx="2.6" ry="3"/><ellipse cx="9.5" cy="8" rx="2.8" ry="3.3"/>
+    <ellipse cx="16" cy="5.8" rx="2.9" ry="3.4"/><ellipse cx="22.5" cy="8" rx="2.8" ry="3.3"/>
+    <ellipse cx="27.5" cy="13.5" rx="2.6" ry="3"/>
   </g>
 </svg>
